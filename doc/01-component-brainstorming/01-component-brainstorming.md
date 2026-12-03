@@ -211,9 +211,44 @@ will likely refine your design to make your implementation easier to use.
 
 > Please use this section to share your designs.
 
-- Component Design #1: <!-- TODO: give component a name then delete this comment -->
+- Component Design #1: Shopping List
   - **Description**:
-    - <!-- TODO: describe your component then delete this comment -->
+    - Tracks an item, number of items, and whether or not it has been collected. Each item is uniquely identified by its name. Collected items are not removed from the list but still marked true under the value pair collected. Using this structure you can keep track of large numbers of items.
+
+
+  - **Kernel Methods**:
+    - `void addToList(String item, int n)`: adds key-value pair `(i,n)` to `this`
+    - `void setQuantity(String item, int n)`: assigns an integer value representing the number of items associated with `item`
+    - `void removeFromList(String item)`: removes and returns the key-value pair associated with `i`
+    - `void assignCollected(String item, boolean t)`: changes the boolean value for the data associated with `item` to `t`
+    - `int numOfItem(String item)`: returns the `int` value that represents the number of one specific item should be collected.
+    - `List getItems()`: returns a `list` containing only the name of the items on the `ShoppingList`.
+    - `boolean isCollected(String item)`: returns `true` if the item is marked as collected.
+
+  - **Secondary Methods**:
+    - `boolean isOnList(String item)`: returns `true` if this contains `i`.
+    - `int length()`: returns the number of items on the list.
+    - `boolean isComplete()`: returns `true` if every item on the list has been marked as collected.
+  - **Additional Considerations** (*note*: "I don't know" is an acceptable
+    - `List remainingItems()`: returns a `List` containing only the items that have not been collected.
+    - `void resetCollected()`: marks every item as uncollected.
+    - `void incrementItem(String item)`: increments the quantity associated with `item` by one.
+    answer for each of the following questions):
+    - Would this component be mutable? Answer and explain:
+      - Yes this component would be mutable. This choice was made because I figured it would be useless to create
+    - Would this component rely on any internal classes (e.g., `Map.Pair`)?
+      Answer and explain:
+      - This componenet will rely on internal classes. Either `Map.pair` or `LinkedList`
+    - Would this component need any enums or constants (e.g.,
+      `Program.Instruction`)? Answer and explain:
+      - No it will not.
+    - Can you implement your secondary methods using your kernel methods?
+      Answer, explain, and give at least one example:
+      - Using `List getItems()` we can then iterate through the list to determine the length of the `ShoppingList`. This is a similar method for the implementation of `isOnList(String i)`
+
+- Component Design #2: WoW Raid Roster / Attendence
+  - **Description**:
+    - This components goal is to track WoW players participating in the raid. This will track their role, class, spec and availability.
   - **Kernel Methods**:
     - <!-- TODO: list kernel methods then delete this comment -->
   - **Secondary Methods**:
@@ -232,32 +267,13 @@ will likely refine your design to make your implementation easier to use.
       Answer, explain, and give at least one example:
       - <!-- TODO: provide an argument then delete this comment -->
 
-- Component Design #2: <!-- TODO: give component a name then delete this comment -->
+- Component Design #3: Musical Setlist
   - **Description**:
-    - <!-- TODO: describe your component then delete this comment -->
+    - This component will allow musicians to create a setlist with ease. It will track the title of the song, the length, as well as the key of the song.
   - **Kernel Methods**:
-    - <!-- TODO: list kernel methods then delete this comment -->
-  - **Secondary Methods**:
-    - <!-- TODO: list secondary methods then delete this comment -->
-  - **Additional Considerations** (*note*: "I don't know" is an acceptable
-    answer for each of the following questions):
-    - Would this component be mutable? Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
-    - Would this component rely on any internal classes (e.g., `Map.Pair`)?
-      Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
-    - Would this component need any enums or constants (e.g.,
-      `Program.Instruction`)? Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
-    - Can you implement your secondary methods using your kernel methods?
-      Answer, explain, and give at least one example:
-      - <!-- TODO: provide an argument then delete this comment -->
-
-- Component Design #3: <!-- TODO: give component a name then delete this comment -->
-  - **Description**:
-    - <!-- TODO: describe your component then delete this comment -->
-  - **Kernel Methods**:
-    - <!-- TODO: list kernel methods then delete this comment -->
+    - `void addSong(Node song)`: adds a song, its length and key to a list.
+    - `Node removeSong(String title)`: removes and returns a song.
+    - `String totalLength()`:
   - **Secondary Methods**:
     - <!-- TODO: list secondary methods then delete this comment -->
   - **Additional Considerations** (*note*: "I don't know" is an acceptable
