@@ -250,13 +250,21 @@ will likely refine your design to make your implementation easier to use.
   - **Description**:
     - This components goal is to track WoW players participating in the raid. This will track their role, class, spec and availability.
   - **Kernel Methods**:
-    - <!-- TODO: list kernel methods then delete this comment -->
+    - `addRaider(Raider player)`
+    - `removeRaider(String playerName)`
+    - `int raidSize()`
+    - `Set<Raider> getRaiders()`
   - **Secondary Methods**:
-    - <!-- TODO: list secondary methods then delete this comment -->
+    - `Set<Raider> list(Role role)`
+    - `Set<Raider> list(PlayerClass class)`
+    - `Set<Raider> list(Spec spec)`
+    - `String assess(int raidSize)`
+    - `void replaceRaider(Raider player)`
+    - `Raider readRaider(String playerName)`
   - **Additional Considerations** (*note*: "I don't know" is an acceptable
     answer for each of the following questions):
     - Would this component be mutable? Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - Yes this component would be mutable and
     - Would this component rely on any internal classes (e.g., `Map.Pair`)?
       Answer and explain:
       - <!-- TODO: provide an argument then delete this comment -->
