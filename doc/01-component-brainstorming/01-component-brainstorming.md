@@ -229,11 +229,10 @@ will likely refine your design to make your implementation easier to use.
     - `boolean isOnList(String item)`: returns `true` if this contains `i`.
     - `int length()`: returns the number of items on the list.
     - `boolean isComplete()`: returns `true` if every item on the list has been marked as collected.
-  - **Additional Considerations** (*note*: "I don't know" is an acceptable
     - `List remainingItems()`: returns a `List` containing only the items that have not been collected.
     - `void resetCollected()`: marks every item as uncollected.
     - `void incrementItem(String item)`: increments the quantity associated with `item` by one.
-    answer for each of the following questions):
+  - **Additional Considerations** (*note*: "I don't know" is an acceptable answer for each of the following questions):
     - Would this component be mutable? Answer and explain:
       - Yes this component would be mutable. This choice was made because I figured it would be useless to create
     - Would this component rely on any internal classes (e.g., `Map.Pair`)?
@@ -248,15 +247,15 @@ will likely refine your design to make your implementation easier to use.
 
 - Component Design #2: WoW Raid Roster / Attendence
   - **Description**:
-    - This components goal is to track WoW players participating in the raid. This will track their role, class, spec and availability.
+    - This components goal is to track WoW players participating in the raid. This will track their role, class, spec.
   - **Kernel Methods**:
-    - `addRaider(Raider player)`
-    - `removeRaider(String playerName)`
+    - `void addRaider(Raider player)`
+    - `Raider removeRaider(String playerName)`
     - `int raidSize()`
     - `Set<Raider> getRaiders()`
   - **Secondary Methods**:
     - `Set<Raider> list(Role role)`
-    - `Set<Raider> list(PlayerClass class)`
+    - `Set<Raider> list(PlayerClass playerClass)`
     - `Set<Raider> list(Spec spec)`
     - `String assess(int raidSize)`
     - `void replaceRaider(Raider player)`
@@ -264,16 +263,16 @@ will likely refine your design to make your implementation easier to use.
   - **Additional Considerations** (*note*: "I don't know" is an acceptable
     answer for each of the following questions):
     - Would this component be mutable? Answer and explain:
-      - Yes this component would be mutable and
+      - Yes this component would be mutable since any given raid leader must be able to add, remove, and replace raiders as the roster changes.
     - Would this component rely on any internal classes (e.g., `Map.Pair`)?
       Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - Yes. A supporting Raider type will store character information.
     - Would this component need any enums or constants (e.g.,
       `Program.Instruction`)? Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - Yes. The Raider class would contains a few different enums related to to the players name, role, class, and spec. Specs will be associated with their class.
     - Can you implement your secondary methods using your kernel methods?
       Answer, explain, and give at least one example:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - Using getRaiders() provides the client with a `Set` of these Raider types. Using this set populated with every character, we're able to implement `list(Role role)` or `assess(int raidSize)`.
 
 - Component Design #3: Musical Setlist
   - **Description**:
@@ -281,22 +280,24 @@ will likely refine your design to make your implementation easier to use.
   - **Kernel Methods**:
     - `void addSong(Node song)`: adds a song, its length and key to a list.
     - `Node removeSong(String title)`: removes and returns a song.
-    - `String totalLength()`:
+    - `Queue<Song> getSongs()` : returns the songs in performance order
   - **Secondary Methods**:
-    - <!-- TODO: list secondary methods then delete this comment -->
+    - `int totalLength()` : report the duration of every Song in seconds.
+    - `int numOfSongs()` : reports the number of songs.
+    - `boolean containsSong()` : reports whether the songs exists in the SetList
   - **Additional Considerations** (*note*: "I don't know" is an acceptable
     answer for each of the following questions):
     - Would this component be mutable? Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - Yes this component will be mutable since musicians need to add and remove songs when preparing for a performance.
     - Would this component rely on any internal classes (e.g., `Map.Pair`)?
       Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - I'll make a Song type class which contains data about the song relevant to the client.
     - Would this component need any enums or constants (e.g.,
       `Program.Instruction`)? Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - Potentially. I was thinking about including a musical key enum but don't know if it would be relevant to my personal needs. But could be useful.
     - Can you implement your secondary methods using your kernel methods?
       Answer, explain, and give at least one example:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - Using `getSongs()`, we are able to read data from each `Song`
 
 ## Post-Assignment
 
