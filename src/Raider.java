@@ -21,16 +21,27 @@ public class Raider {
      */
     public enum Spec {
         /**
-         * Mage Specs
+         * Mage Specs.
          */
         FROST_MAGE(PlayerClass.MAGE), FIRE_MAGE(PlayerClass.MAGE), ARCANE_MAGE(
                 PlayerClass.MAGE),
+        /**
+         * Priest Specs.
+         */
+        DISCIPLICE_PRIEST(PlayerClass.PRIEST), HOLY_PRIEST(
+                PlayerClass.PRIEST), SHADOW_PRIEST(PlayerClass.PRIEST),
 
         /**
-         * Hunter Specs
+         * Hunter Specs.
          */
         BEAST_MASTERY_HUNTER(PlayerClass.HUNTER), MARKSMANSHIP_HUNTER(
-                PlayerClass.HUNTER), SURVIVAL_HUNTER(PlayerClass.HUNTER);
+                PlayerClass.HUNTER), SURVIVAL_HUNTER(PlayerClass.HUNTER),
+
+        /**
+         * Warrior Specs.
+         */
+        ARMS_WARRIOR(PlayerClass.WARRIOR), FURY_WARRIOR(
+                PlayerClass.WARRIOR), PROTECTION_WARRIOR(PlayerClass.WARRIOR);
 
         /**
          * Classof the Player.

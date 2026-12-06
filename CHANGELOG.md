@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Calendar Versioning](https://calver.org/) of
 the following form: YYYY.0M.0D.
 
+## 2026.12.06
+
+### Added
+
+- Designed a proof of concept for the RaidRoster component.
+- Implemented the Raider class with role, class, and specialization information.
+- Implemented several kernel and secondary methods.
+- Added a main method demonstrating roster management and raid composition assessment.
+
+### Updated
+
+- Selected a Map-based representation for the RaidRoster component.
+- Refined raid composition assessment to support 10, 20, and 40-player raids.
+
 ## [Unreleased]
 
 - Fixed an issue where the course URLs dropped the `web-sw1` paths
