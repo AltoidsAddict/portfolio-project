@@ -7,7 +7,7 @@ import components.simplewriter.SimpleWriter1L;
 
 /**
  * {@code RaidRoster} is represented with a Map where different attributes of a
- * player are represented as keys and their respective values as the values
+ * player are represented as keys and their respective values as the values.
  *
  * @convention [$this.name is an IDENTIFIER] and []
  *
@@ -55,8 +55,8 @@ public class RaidRoster {
     /**
      * Removes a raider from the roster.
      */
-    public final Raider removeRaider(Raider raider) {
-        this.roster.remove(raider.name());
+    public final Raider removeRaider(String name) {
+        Raider raider = this.roster.value(name);
         return raider;
     }
 
@@ -189,8 +189,8 @@ public class RaidRoster {
         out.print("Assessment 1");
         out.print(assessment);
 
-        Raider removed = roster.removeRaider(dps2);
-        Raider removed2 = roster.removeRaider(healer1);
+        Raider removed = roster.removeRaider(dps2.name());
+        Raider removed2 = roster.removeRaider(healer1.name());
 
         assessment = roster.assess(10);
 
