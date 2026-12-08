@@ -1,5 +1,3 @@
-import java.util.Objects;
-
 import components.set.Set;
 import components.set.Set2;
 
@@ -54,7 +52,7 @@ public abstract class RaidRosterSecondary implements RaidRoster {
         int hash = 0;
 
         for (Raider player : raiders) {
-            hash += Objects.hash(player.name(), player.role(), player.spec());
+            hash += player.name().hashCode();
         }
 
         return hash;
