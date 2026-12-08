@@ -65,6 +65,8 @@ public interface RaidRoster extends RaidRosterKernel {
     /**
      * Replaces a raider on the roster.
      *
+     * @param name
+     *            the name of the raider to be removed
      * @param raider
      *            the raider to be placed on the roster
      *
@@ -76,7 +78,7 @@ public interface RaidRoster extends RaidRosterKernel {
      *          replaced by {@code raider} in this, and all other Raiders remain
      *          unchanged. |this| = |#this|
      */
-    void replaceRaider(Raider raider);
+    void replaceRaider(String name, Raider raider);
 
     /**
      * Reads a raider associated with a specific player name.

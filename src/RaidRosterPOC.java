@@ -18,7 +18,7 @@ import components.simplewriter.SimpleWriter1L;
  *         RaidRoster
  */
 
-public class RaidRoster {
+public class RaidRosterPOC {
 
     /*
      * Private
@@ -40,7 +40,7 @@ public class RaidRoster {
     /**
      * Constructor
      */
-    public RaidRoster() {
+    public RaidRosterPOC() {
         this.createNewRep();
     }
 
@@ -132,6 +132,11 @@ public class RaidRoster {
                 return errorMessage;
 
         }
+
+        int missingPlayers = raidSize - this.raidSize();
+        boolean raidReady = missingPlayers == 0 && healCheck && dpsCheck
+                && tankCheck;
+
         String report = "Raid Comp\n" + "Raid Size: " + this.raidSize() + "/"
                 + raidSize + "\n" + "Tanks: " + numOfTanks + " - "
                 + (tankCheck ? "PASS" : "FAIL") + "\n" + "Healers: "
@@ -143,7 +148,7 @@ public class RaidRoster {
     }
 
     public static void main(String[] args) {
-        RaidRoster roster = new RaidRoster();
+        RaidRosterPOC roster = new RaidRosterPOC();
         SimpleWriter out = new SimpleWriter1L();
 
         // Healers
