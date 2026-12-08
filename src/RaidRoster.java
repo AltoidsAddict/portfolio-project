@@ -53,17 +53,16 @@ public interface RaidRoster extends RaidRosterKernel {
      * @param raidSize
      *            the intended size of the raid
      *
-     * @return a String containing data related to the composition of the raid
+     * @return a RaidAssessment object containing the raid assessment.
+     * @requires raidSize is in {10,20,40}
      *
-     * @ensures assess returns the current roster size, intended raid size,
-     *          number of raiders in each role, and whether each role meets the
-     *          composition requirements for {@code raidSize}. If raidSize is
-     *          not 10, 20, or 40, assess says invalid raid size.
+     * @ensures assess returns a RaidAssessment object containing as much data
+     *          from {@code this} relevant to the raid leader.
      */
-    String assess(int raidSize);
+    RaidAssessment assess(int raidSize);
 
     /**
-     * Replaces a raider on the roster.
+     * Replaces a raider on the roster with another raider.
      *
      * @param name
      *            the name of the raider to be removed
@@ -72,7 +71,8 @@ public interface RaidRoster extends RaidRosterKernel {
      *
      * @updates this
      *
-     * @requires this contains a Raider with the same name as {@code raider}
+     * @requires this contains a Raider with the name {@code name} and this does
+     *           not contain {@code raider}
      *
      * @ensures the Raider in #this with the same name as {@code raider} is
      *          replaced by {@code raider} in this, and all other Raiders remain

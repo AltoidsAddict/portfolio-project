@@ -13,33 +13,32 @@ public abstract class RaidRosterSecondary implements RaidRoster {
     @Override
     public final boolean equals(Object obj) {
         boolean result = false;
+        RaidRoster temp = (RaidRoster) obj;
+        Set<Raider> theseRaiders = this.getRaiders();
+        Set<Raider> thoseRaiders = temp.getRaiders();
+
         if (this == obj) {
             result = true;
         }
 
-        if (!(obj instanceof RaidRoster)) {
+        else if (!(obj instanceof RaidRoster)) {
             result = false;
         }
 
-        RaidRoster temp = (RaidRoster) obj;
-
-        if (this.raidSize() != temp.raidSize()) {
+        else if (this.raidSize() != temp.raidSize()) {
             result = false;
-        }
-
-        Set<Raider> theseRaiders = this.getRaiders();
-        Set<Raider> thoseRaiders = temp.getRaiders();
-
-        for (Raider i : theseRaiders) {
-            boolean found = false;
-            for (Raider j : thoseRaiders) {
-                if (i.name().equals(j.name()) && i.role().equals(j.role())
-                        && i.spec().equals(j.spec())) {
-                    found = true;
+        } else {
+            for (Raider i : theseRaiders) {
+                boolean found = false;
+                for (Raider j : thoseRaiders) {
+                    if (i.name().equals(j.name()) && i.role().equals(j.role())
+                            && i.spec().equals(j.spec())) {
+                        found = true;
+                    }
                 }
-            }
-            if (!found) {
-                result = false;
+                if (!found) {
+                    result = false;
+                }
             }
         }
 
@@ -131,46 +130,21 @@ public abstract class RaidRosterSecondary implements RaidRoster {
     }
 
     @Override
-    public String assess(int raidSize) {
+    public RaidAssessment assess(int raidSize) {
+        assert raidSize == 10 || raidSize == 20
+                || raidSize == 40 : "Wrong size partner";
         Set<Raider> healers = this.listByRole(Raider.Role.HEALER);
         Set<Raider> dps = this.listByRole(Raider.Role.DPS);
         Set<Raider> tanks = this.listByRole(Raider.Role.TANK);
+        int numOfTanks = tanks.size();
         int numOfHeals = healers.size();
         int numOfDPS = dps.size();
-        int numOfTanks = tanks.size();
-        boolean healCheck = false;
-        boolean dpsCheck = false;
-        boolean tankCheck = false;
 
-        switch (raidSize) {
-            case 10:
-                healCheck = (2 <= numOfHeals) && (numOfHeals <= 3);
-                dpsCheck = (5 <= numOfDPS) && (numOfDPS <= 6);
-                tankCheck = (numOfTanks == 2);
-                break;
-            case 20:
-                healCheck = (4 <= numOfHeals) && (numOfHeals <= 6);
-                dpsCheck = (11 <= numOfDPS) && (numOfDPS <= 14);
-                tankCheck = (2 <= numOfTanks) && (numOfTanks <= 3);
-                break;
-            case 40:
-                healCheck = numOfHeals == 8;
-                dpsCheck = (27 <= numOfDPS) && (numOfDPS <= 32);
-                tankCheck = (2 <= numOfTanks) && (numOfTanks <= 3);
-                break;
-            default:
-                String errorMessage = "Invalid RaidSize";
-                return errorMessage;
+        RaidAssessment x = new RaidAssessment(raidSize, numOfTanks, numOfHeals,
+                numOfDPS);
 
-        }
-        String report = "Raid Comp\n" + "Raid Size: " + this.raidSize() + "/"
-                + raidSize + "\n" + "Tanks: " + numOfTanks + " - "
-                + (tankCheck ? "PASS" : "FAIL") + "\n" + "Healers: "
-                + numOfHeals + " - " + (healCheck ? "PASS" : "FAIL") + "\n"
-                + "DPS: " + numOfDPS + " - " + (dpsCheck ? "PASS" : "FAIL")
-                + "\n";
+        return x;
 
-        return report;
     }
 
     @Override
