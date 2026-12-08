@@ -41,7 +41,36 @@ public class Raider {
          * Warrior Specs.
          */
         ARMS_WARRIOR(PlayerClass.WARRIOR), FURY_WARRIOR(
-                PlayerClass.WARRIOR), PROTECTION_WARRIOR(PlayerClass.WARRIOR);
+                PlayerClass.WARRIOR), PROTECTION_WARRIOR(PlayerClass.WARRIOR),
+        /**
+         * Warlock Specs.
+         */
+        AFFLICTION_WARLOCK(PlayerClass.WARLOCK), DEMONOLOGY_WARLOCK(
+                PlayerClass.WARLOCK), DESTRUCTION_WARLOCK(PlayerClass.WARLOCK),
+
+        /**
+         * Shaman Specs.
+         */
+        ELEMENTAL_SHAMAN(PlayerClass.SHAMAN), ENHANCEMENT_SHAMAN(
+                PlayerClass.SHAMAN), RESTORATION_SHAMAN(PlayerClass.SHAMAN),
+
+        /**
+         * Paladin Specs.
+         */
+        HOLY_PALADIN(PlayerClass.PALADIN), PROTECTION_PALADIN(
+                PlayerClass.PALADIN), RETRIBUTION_PALADIN(PlayerClass.PALADIN),
+
+        /**
+         * Rogue Specs.
+         */
+        ASSASSINATION_ROGUE(PlayerClass.ROGUE), COMBAT_ROGUE(
+                PlayerClass.ROGUE), SUBTLETY_ROGUE(PlayerClass.ROGUE),
+
+        /**
+         * Druid Specs.
+         */
+        BALANCE_DRUID(PlayerClass.DRUID), FERAL_DRUID(
+                PlayerClass.DRUID), RESTORATION_DRUID(PlayerClass.DRUID);
 
         /**
          * Classof the Player.

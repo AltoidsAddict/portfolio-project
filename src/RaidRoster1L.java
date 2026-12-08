@@ -26,7 +26,7 @@ public class RaidRoster1L extends RaidRosterSecondary {
      */
 
     /**
-     * Main Representation
+     * Main Representation.
      */
     private Map<String, Raider> rep;
 
@@ -39,14 +39,14 @@ public class RaidRoster1L extends RaidRosterSecondary {
     }
 
     /**
-     * Constructor
+     * Constructor.
      */
     public RaidRoster1L() {
         this.createNewRep();
     }
 
     /**
-     * Standard methods
+     * Standard methods.
      */
 
     @Override
@@ -81,7 +81,7 @@ public class RaidRoster1L extends RaidRosterSecondary {
     public final void addRaider(Raider raider) {
         assert raider != null : "Raider is null";
         assert !this.rep
-                .hasKey(raider.name) : "Raider is already in the roster";
+                .hasKey(raider.name()) : "Raider is already in the roster";
 
         String name = raider.name();
         this.rep.add(name, raider);
