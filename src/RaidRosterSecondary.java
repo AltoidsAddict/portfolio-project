@@ -27,6 +27,7 @@ public abstract class RaidRosterSecondary implements RaidRoster {
         if (this.raidSize() != temp.raidSize()) {
             result = false;
         } else {
+            result = true;
             for (Raider i : theseRaiders) {
                 boolean found = false;
                 for (Raider j : thoseRaiders) {
