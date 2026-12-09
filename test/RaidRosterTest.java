@@ -45,10 +45,10 @@ public class RaidRosterTest {
             roster.addRaider(this.tank("Tank" + i));
         }
         for (int i = 0; i < heals; i++) {
-            roster.addRaider(this.tank("Healer" + i));
+            roster.addRaider(this.healer("Healer" + i));
         }
         for (int i = 0; i < dps; i++) {
-            roster.addRaider(this.tank("DPS" + i));
+            roster.addRaider(this.dps("DPS" + i));
         }
         return roster;
     }
@@ -236,7 +236,7 @@ public class RaidRosterTest {
         roster.addRaider(frost);
         roster.addRaider(fire);
         roster.addRaider(this.healer("C"));
-        Set<Raider> result = roster.listByClass(Raider.PlayerClass.dps);
+        Set<Raider> result = roster.listByClass(Raider.PlayerClass.MAGE);
         assertEquals(2, result.size());
         assertTrue(this.contains(result, frost));
         assertTrue(this.contains(result, fire));
@@ -445,7 +445,7 @@ public class RaidRosterTest {
         RaidRoster roster = this.compCreate(1, 0, 1);
         String text = roster.toString();
         assertTrue(text.contains("Tank0 (TANK, PROTECTION_WARRIOR)"));
-        assertTrue(text.contains("Mage0 (DPS, FROST_MAGE)"));
+        assertTrue(text.contains("DPS0 (DPS, FROST_MAGE)"));
         assertEquals(2, roster.raidSize());
 
     }

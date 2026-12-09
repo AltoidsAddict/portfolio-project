@@ -20,28 +20,30 @@ public abstract class RaidRosterSecondary implements RaidRoster {
 
         else if (!(obj instanceof RaidRoster)) {
             result = false;
-        }
-        RaidRoster temp = (RaidRoster) obj;
-        Set<Raider> theseRaiders = this.getRaiders();
-        Set<Raider> thoseRaiders = temp.getRaiders();
-        if (this.raidSize() != temp.raidSize()) {
-            result = false;
         } else {
-            result = true;
-            for (Raider i : theseRaiders) {
-                boolean found = false;
-                for (Raider j : thoseRaiders) {
-                    if (i.name().equals(j.name()) && i.role().equals(j.role())
-                            && i.spec().equals(j.spec())) {
-                        found = true;
+            RaidRoster temp = (RaidRoster) obj;
+            Set<Raider> theseRaiders = this.getRaiders();
+            Set<Raider> thoseRaiders = temp.getRaiders();
+            if (this.raidSize() != temp.raidSize()) {
+                result = false;
+            } else {
+                result = true;
+                for (Raider i : theseRaiders) {
+                    boolean found = false;
+                    for (Raider j : thoseRaiders) {
+                        if (i.name().equals(j.name())
+                                && i.role().equals(j.role())
+                                && i.spec().equals(j.spec())) {
+                            found = true;
+                        }
+                    }
+                    if (!found) {
+                        result = false;
                     }
                 }
-                if (!found) {
-                    result = false;
-                }
             }
-        }
 
+        }
         return result;
     }
 
