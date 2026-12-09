@@ -209,5 +209,244 @@ public class RaidRosterTest {
         players.add(this.dps("other"));
         assertFalse(this.contains(roster.getRaiders(), this.dps("other")));
     }
+    /* Secondary methods */
 
+    @Test
+    public void testListByRole() {
+        RaidRoster roster = this.compCreate(1, 2, 3);
+        Set<Raider> result = roster.listByRole(Raider.Role.HEALER);
+        assertEquals(2, result.size());
+        assertTrue(this.contains(result, this.healer("Healer0")));
+        assertTrue(this.contains(result, this.healer("Healer1")));
+        assertEquals(6, roster.raidSize());
+    }
+
+    @Test
+    public void testListByRoleNoMatches() {
+        RaidRoster roster = this.compCreate(0, 0, 2);
+        assertEquals(0, roster.listByRole(Raider.Role.TANK).size());
+    }
+
+    @Test
+    public void testListByClass() {
+        RaidRoster roster = new RaidRoster1L();
+        Raider frost = this.dps("homie");
+        Raider fire = new Raider("otherHomie", Raider.Role.DPS,
+                Raider.Spec.FIRE_MAGE);
+        roster.addRaider(frost);
+        roster.addRaider(fire);
+        roster.addRaider(this.healer("C"));
+        Set<Raider> result = roster.listByClass(Raider.PlayerClass.dps);
+        assertEquals(2, result.size());
+        assertTrue(this.contains(result, frost));
+        assertTrue(this.contains(result, fire));
+        assertEquals(3, roster.raidSize());
+    }
+
+    @Test
+    public void testListByClassNoMatches() {
+        RaidRoster roster = this.compCreate(1, 1, 1);
+        assertEquals(0, roster.listByClass(Raider.PlayerClass.DRUID).size());
+    }
+
+    @Test
+    public void testListBySpec() {
+        RaidRoster roster = new RaidRoster1L();
+        Raider frost = this.dps("homie");
+        roster.addRaider(frost);
+        roster.addRaider(new Raider("otherHomie", Raider.Role.DPS,
+                Raider.Spec.FIRE_MAGE));
+        Set<Raider> result = roster.listBySpec(Raider.Spec.FROST_MAGE);
+        assertEquals(1, result.size());
+        assertTrue(this.contains(result, frost));
+        assertEquals(2, roster.raidSize());
+    }
+
+    @Test
+    public void testListBySpecNoMatches() {
+        RaidRoster roster = this.compCreate(1, 1, 1);
+        assertEquals(0, roster.listBySpec(Raider.Spec.FIRE_MAGE).size());
+    }
+
+    @Test
+    public void testReadRaider() {
+        RaidRoster roster = new RaidRoster1L();
+        Raider homie = this.dps("homie");
+        Raider otherHomie = this.healer("otherHomie");
+        roster.addRaider(homie);
+        roster.addRaider(otherHomie);
+        this.checkRaider(otherHomie, roster.readRaider("otherHomie"));
+        assertEquals(2, roster.raidSize());
+        assertTrue(this.contains(roster.getRaiders(), homie));
+        assertTrue(this.contains(roster.getRaiders(), otherHomie));
+    }
+
+    @Test
+    public void testReplaceRaider() {
+        RaidRoster roster = new RaidRoster1L();
+        Raider original = this.dps("homie");
+        Raider replacement = new Raider("homie", Raider.Role.DPS,
+                Raider.Spec.FIRE_MAGE);
+        Raider other = this.healer("otherHomie");
+        roster.addRaider(original);
+        roster.addRaider(other);
+        roster.replaceRaider("homie", replacement);
+        assertEquals(2, roster.raidSize());
+        this.checkRaider(replacement, roster.readRaider("homie"));
+        assertTrue(this.contains(roster.getRaiders(), other));
+        assertFalse(this.contains(roster.getRaiders(), original));
+    }
+
+    @Test
+    public void testAssessEmpty() {
+        RaidRoster roster = new RaidRoster1L();
+        RaidAssessment result = roster.assess(10);
+        assertEquals(10, result.targetSize());
+        assertEquals(0, result.currentSize());
+        assertEquals(10, result.missingPlayers());
+        assertEquals(0, result.excessPlayers());
+        assertFalse(result.isReady());
+    }
+
+    @Test
+    public void testAssessReadyTen() {
+        RaidRoster roster = this.compCreate(2, 2, 6);
+        RaidAssessment result = roster.assess(10);
+        assertEquals(2, result.tankCount());
+        assertEquals(2, result.healsCount());
+        assertEquals(6, result.dpsCount());
+        assertEquals(10, result.currentSize());
+        assertEquals(0, result.missingPlayers());
+        assertEquals(0, result.excessPlayers());
+        assertTrue(result.tankCheck());
+        assertTrue(result.healCheck());
+        assertTrue(result.dpsCheck());
+        assertTrue(result.isReady());
+        assertEquals(10, roster.raidSize());
+    }
+
+    @Test
+    public void testAssessIncomplete() {
+        RaidAssessment result = this.compCreate(2, 2, 5).assess(10);
+        assertEquals(1, result.missingPlayers());
+        assertTrue(result.tankCheck());
+        assertTrue(result.healCheck());
+        assertTrue(result.dpsCheck());
+        assertFalse(result.isReady());
+    }
+
+    @Test
+    public void testAssessReadyTwenty() {
+        RaidAssessment result = this.compCreate(2, 4, 14).assess(20);
+        assertEquals(20, result.currentSize());
+        assertTrue(result.isReady());
+    }
+
+    @Test
+    public void testAssessReadyForty() {
+        RaidAssessment result = this.compCreate(2, 8, 30).assess(40);
+        assertEquals(40, result.currentSize());
+        assertTrue(result.isReady());
+    }
+
+    @Test
+    public void testAssessWrongComposition() {
+        RaidAssessment result = this.compCreate(1, 2, 7).assess(10);
+        assertEquals(0, result.missingPlayers());
+        assertFalse(result.tankCheck());
+        assertTrue(result.healCheck());
+        assertFalse(result.dpsCheck());
+        assertFalse(result.isReady());
+    }
+
+    @Test
+    public void testAssessOverfull() {
+        RaidAssessment result = this.compCreate(2, 3, 6).assess(10);
+        assertEquals(1, result.excessPlayers());
+        assertEquals(0, result.missingPlayers());
+        assertFalse(result.isReady());
+    }
+
+    /* Object methods */
+
+    @Test
+    public void testEqualsSelf() {
+        RaidRoster roster = this.compCreate(1, 1, 1);
+        assertTrue(roster.equals(roster));
+    }
+
+    @Test
+    public void testEqualsEmpty() {
+        assertTrue(new RaidRoster1L().equals(new RaidRoster1L()));
+    }
+
+    @Test
+    public void testEqualsEquivalentDifferentOrder() {
+        RaidRoster homie = new RaidRoster1L();
+        RaidRoster otherHomie = new RaidRoster1L();
+        homie.addRaider(this.dps("homie"));
+        homie.addRaider(this.tank("otherHomie"));
+        otherHomie.addRaider(this.tank("otherHomie"));
+        otherHomie.addRaider(this.dps("homie"));
+        assertTrue(homie.equals(otherHomie));
+        assertTrue(otherHomie.equals(homie));
+        assertEquals(2, homie.raidSize());
+        assertEquals(2, otherHomie.raidSize());
+    }
+
+    @Test
+    public void testEqualsDifferentSizes() {
+        assertFalse(this.compCreate(1, 1, 1).equals(this.compCreate(1, 1, 2)));
+    }
+
+    @Test
+    public void testEqualsDifferentNames() {
+        RaidRoster homie = new RaidRoster1L();
+        RaidRoster otherHomie = new RaidRoster1L();
+        homie.addRaider(this.dps("homie"));
+        otherHomie.addRaider(this.dps("otherHomie"));
+        assertFalse(homie.equals(otherHomie));
+    }
+
+    @Test
+    public void testEqualsDifferentSpec() {
+        RaidRoster homie = new RaidRoster1L();
+        RaidRoster otherHomie = new RaidRoster1L();
+        homie.addRaider(this.dps("homie"));
+        otherHomie.addRaider(
+                new Raider("homie", Raider.Role.DPS, Raider.Spec.FIRE_MAGE));
+        assertFalse(homie.equals(otherHomie));
+    }
+
+    @Test
+    public void testEqualsNull() {
+        assertFalse(new RaidRoster1L().equals(null));
+    }
+
+    @Test
+    public void testEqualsUnrelatedType() {
+        assertFalse(new RaidRoster1L().equals("RaidRoster"));
+    }
+
+    @Test
+    public void testHashCodeEquivalent() {
+        RaidRoster homie = this.compCreate(1, 1, 1);
+        RaidRoster otherHomie = this.compCreate(1, 1, 1);
+        assertEquals(homie.hashCode(), otherHomie.hashCode());
+    }
+
+    @Test
+    public void testToStringEmpty() {
+        assertEquals("{}", new RaidRoster1L().toString());
+    }
+
+    @Test
+    public void testToStringPopulated() {
+        RaidRoster roster = this.compCreate(1, 0, 1);
+        String text = roster.toString();
+        assertTrue(text.contains("Tank0 (TANK, PROTECTION_WARRIOR)"));
+        assertTrue(text.contains("Mage0 (DPS, FROST_MAGE)"));
+        assertEquals(2, roster.raidSize());
+
+    }
 }

@@ -13,9 +13,6 @@ public abstract class RaidRosterSecondary implements RaidRoster {
     @Override
     public final boolean equals(Object obj) {
         boolean result = false;
-        RaidRoster temp = (RaidRoster) obj;
-        Set<Raider> theseRaiders = this.getRaiders();
-        Set<Raider> thoseRaiders = temp.getRaiders();
 
         if (this == obj) {
             result = true;
@@ -24,8 +21,10 @@ public abstract class RaidRosterSecondary implements RaidRoster {
         else if (!(obj instanceof RaidRoster)) {
             result = false;
         }
-
-        else if (this.raidSize() != temp.raidSize()) {
+        RaidRoster temp = (RaidRoster) obj;
+        Set<Raider> theseRaiders = this.getRaiders();
+        Set<Raider> thoseRaiders = temp.getRaiders();
+        if (this.raidSize() != temp.raidSize()) {
             result = false;
         } else {
             for (Raider i : theseRaiders) {
