@@ -307,18 +307,18 @@ Take some time to fill them out honestly.
 > complete the portfolio project, how much better (or worse) do you think you
 > understand software development and why?
 
-<!-- TODO: discuss -->
+I
 
 > Also, did the portfolio project surface any gaps in your own knowledge of
 > software development. If so, what are those gaps and how did you address them?
 
-<!-- TODO: discuss -->
+Heirarchy while fundamental and maybe elementary, is something that I really was able to understand more in this project. Developing the component also helped me kind of bridge the gap between things that I want to do to things that I can actually do. For example, through my component, I believe that I could create a more sophisticated database with even more useful methods. One of the things that I have always wanted to be able to do was get involved in some sort of my own personal game dev project. Through developing my own component and understanding the heirarchy a lot more I can recognize some of the beginning steps I could take to start.
 
 > Finally, as a part of completing the portfolio project, to what extent has
 > your perspective of software development changed, if at all? In other words,
 > is software development something you still enjoy? If not, why not?
 
-<!-- TODO: discuss -->
+   I think I enjoy developing software even more doing this project. One of the things I've really tried to think about in this class is the constant reminder that software development is an art and everyone can put their own little personality into it. I love creating things in all the facets of my life and being able to create software for things in my own personal life to benefit me makes me want to learn even more.
 
 > One of the challenges of completing the portfolio project is picking up a lot
 > of skills on your own. Some of these skills are, of course, software skills.
@@ -326,23 +326,28 @@ Take some time to fill them out honestly.
 > this process. Therefore, the first question is what skills did you pick up
 > through this process?
 
-<!-- TODO: discuss -->
+I think I've learned a lot in this class and this project about how simple some programming languages really are. The complexity really comes with how you apply the simplicity. One of the skills I've developed in this project is scope. When learning some of the things in this project and throughout the semester, I've been able to start to realize solutions to problems in my everyday life. This is a skill that sparks the creativity of wanting to start creating software in the first place.
 
 > The follow-up question is: could you rephrase these skills you picked up
 > as bullet points that you could put on a resume? Try it below.
 
-<!-- TODO: discuss -->
+
+1. Designed a reusable Java component that manages a roster of players.
+2. Tested methods I implemented with a thorough testing plan.
+3. Proved usability with HTML document that assesses the roster.
 
 > Next, how has working on this project affected your career trajectory?
 > In other words, do you now hate the topic you picked? Or, are you even more
 > interested in it? Both outcomes are valuable to your personal development.
 
-<!-- TODO: discuss -->
+Unfortunately I am still not entirely sure how some of my classes will affect my career trajectory. I am glad that I am building strong fundamentals but in CyberSecurity I am unsure how most of this will apply.
 
 > Finally, consider the skills you've picked up and your current career
 > trajectory. What are some things you could do to continue on your
 > career trajectory? Also, who are some mentors you could contact to help
 > you stay on your path?
+
+I have some mentors. My Uncle is also an OSU CSE graduate that can provide a foot in the door. However, I have some ties to members of the OSU Cybersecurity club. Over break, I plan to develop a beginner CTF course for some sort of content. I don't even know how to entirely do it but I can figure it out.
 
 <!-- TODO: discuss -->
 

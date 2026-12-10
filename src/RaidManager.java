@@ -130,13 +130,124 @@ public final class RaidManager {
         }
     }
 
+    private static void displayRoster(RaidRoster roster, SimpleWriter out) {
+
+        out.println("=== Current Roster ===");
+
+        for (Raider player : roster.getRaiders()) {
+            out.println(player.name() + " | " + player.role() + " | "
+                    + player.spec());
+        }
+
+        out.println("Total Players: " + roster.raidSize());
+    }
+
+    private static void filterByRole(RaidRoster roster, SimpleReader in,
+            SimpleWriter out) {
+
+        Raider.Role role = selectRole(in, out);
+
+        out.println("=== " + role + " ===");
+
+        for (Raider player : roster.listByRole(role)) {
+            out.println(player.name() + " | " + player.spec());
+        }
+    }
+
+    private static void replacePlayer(RaidRoster roster, SimpleReader in,
+            SimpleWriter out) {
+
+        out.println("Enter the name of the player to replace:");
+        String name = in.nextLine();
+
+        if (playerExists(roster, name)) {
+            Raider.Role role = selectRole(in, out);
+            Raider.PlayerClass playerClass = selectClass(in, out);
+            Raider.Spec spec = selectSpec(playerClass, in, out);
+
+            Raider replacement = new Raider(name, role, spec);
+
+            roster.replaceRaider(name, replacement);
+
+            out.println(name + " has been updated.");
+        } else {
+            out.println("Player does not exist.");
+        }
+    }
+
+    private static void assessRaid(RaidRoster roster, SimpleReader in,
+            SimpleWriter out) {
+
+        out.println("Enter target raid size (10, 20, or 40):");
+        int size = in.nextInteger();
+
+        if (size == 10 || size == 20 || size == 40) {
+            RaidAssessment result = roster.assess(size);
+
+            out.println("=== Raid Assessment ===");
+            out.println("Raid Size: " + result.currentSize() + "/"
+                    + result.targetSize());
+
+            out.println("Tanks: " + result.tankCount() + " | "
+                    + (result.tankCheck() ? "PASS" : "FAIL"));
+
+            out.println("Healers: " + result.healsCount() + " | "
+                    + (result.healCheck() ? "PASS" : "FAIL"));
+
+            out.println("DPS: " + result.dpsCount() + " | "
+                    + (result.dpsCheck() ? "PASS" : "FAIL"));
+
+            out.println("Missing Players: " + result.missingPlayers());
+            out.println("Excess Players: " + result.excessPlayers());
+            out.println("Raid Ready: " + result.isReady());
+
+        } else {
+            out.println("Invalid raid size.");
+        }
+    }
+
     public static void main(String[] args) {
         SimpleReader in = new SimpleReader1L();
         SimpleWriter out = new SimpleWriter1L();
 
         RaidRoster roster = new RaidRoster1L();
+        boolean running = true;
 
-        // Program implementation goes here.
+        while (running) {
+            outputMainMenu(out);
+            int selection = in.nextInteger();
+
+            switch (selection) {
+                case 1:
+                    addPlayer(roster, in, out);
+                    break;
+                case 2:
+                    removePlayer(roster, in, out);
+                    break;
+                case 3:
+                    displayRoster(roster, out);
+                    break;
+                case 4:
+                    filterByRole(roster, in, out);
+                    break;
+                case 5:
+                    replacePlayer(roster, in, out);
+                    break;
+                case 6:
+                    assessRaid(roster, in, out);
+                    break;
+                case 7:
+                    running = false;
+                    break;
+                default:
+                    out.println("Invalid selection.");
+                    break;
+            }
+
+            out.println();
+        }
+
+        out.println("Exiting Raid Manager.");
 
         in.close();
         out.close();
